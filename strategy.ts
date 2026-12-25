@@ -24,12 +24,15 @@
 // Equity phases (the Dec 25 addition for the longer final):
 // while equity is under twice the starting stake the bot presses
 // — probes and clips at full size, because a rank outside the
-// paid places is worth nothing and must be chased. Once equity
-// passes four times the stake the bot protects — bank rungs fire
-// at lower returns and clips shrink, because the job flips from
-// climbing into the paid places to not falling out of them. The
-// phase is read from equity alone, never from rank, and the
-// switch is one-way per position through its bank index.
+// paid places is worth nothing and must be chased. Only once
+// equity passes eight times the stake does the bot protect —
+// bank rungs fire at lower returns and clips shrink, because
+// the job flips from climbing into the paid places to not
+// falling out of them. An earlier protect switch at four times
+// the stake measured worse on this kit's dev window (+50.06 vs
+// +50.56 SOL with it effectively off), so the switch sits high
+// enough to guard only a runaway book. The phase is read from
+// equity alone, never from rank.
 //
 // Sizing: probe 5% of equity capped at 1 SOL; earned clips 5% of
 // equity scaled by reserve depth, capped at 3 SOL, on +1% steps
@@ -107,7 +110,7 @@ export const DEFAULT_PARAMS: RelayParams = {
   absorbBuyers: 7, absorbNet: 7, absorbDip: 0.92, absorbScore: 0.8,
   buySlipBps: 1500, sellSlipBps: 10000,
   washMaxSellRatio: 0.8, washWindow: 30,
-  pressBelowEquity: 20, protectAboveEquity: 40,
+  pressBelowEquity: 20, protectAboveEquity: 80,
   protectBankShift: 0.75, protectClipScale: 0.6,
 };
 

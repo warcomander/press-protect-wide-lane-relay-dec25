@@ -19,9 +19,10 @@ equity-scaled clips with staged take-profits, graduation-door
 harvests, a 35%-wide trailing stop and a drawdown brake. The
 Dec 25 addition is an equity phase switch for the longer final
 window: below twice the starting stake the bot presses at full
-clip size to climb into the paid places; above four times the
-stake it protects, banking earlier and clipping smaller so a
-paid-place equity is defended instead of chased. Every order
+clip size to climb into the paid places; only above eight times
+the stake does it protect, banking earlier and clipping smaller
+so a runaway paid-place equity is defended instead of chased
+(an earlier protect switch measured worse on the dev window). Every order
 carries an explicit slippage cap; position cost and total
 exposure are each capped at 75% of equity. No network, no
 clock, no randomness: only the batch stream is read.
